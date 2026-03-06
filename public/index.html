@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voice Studio | TTS + STT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Newsreader:opsz,wght@6..72,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">ElevenLabs Voice Workspace</p>
+        <h1>Text-to-Speech and Real-Time Speech-to-Text</h1>
+        <p class="subtitle">
+          Generate studio-quality speech from text and capture live transcription
+          from your microphone in one secure dashboard.
+        </p>
+      </header>
+
+      <section class="grid">
+        <article class="panel">
+          <h2>Text to Speech</h2>
+          <p class="panel-note">
+            Enter text, choose a voice, and generate audio using the backend API.
+          </p>
+
+          <label for="ttsText">Text</label>
+          <textarea id="ttsText" rows="7" placeholder="Type what you want to hear..."></textarea>
+
+          <div class="row">
+            <div>
+              <label for="voiceId">Voice ID</label>
+              <input
+                id="voiceId"
+                value="JBFqnCBsd6RMkjVDRZzb"
+                placeholder="ElevenLabs voice id"
+              />
+            </div>
+            <div>
+              <label for="modelId">Model ID</label>
+              <input id="modelId" value="eleven_multilingual_v2" />
+            </div>
+          </div>
+
+          <button id="generateBtn" class="btn btn-primary">Generate Audio</button>
+          <p id="ttsStatus" class="status"></p>
+          <audio id="audioPlayer" controls class="audio"></audio>
+        </article>
+
+        <article class="panel">
+          <h2>Speech to Text</h2>
+          <p class="panel-note">
+            Start live transcription with ElevenLabs Scribe and view interim and
+            committed text in real time.
+          </p>
+
+          <div class="row actions">
+            <button id="startSttBtn" class="btn btn-primary">Start Listening</button>
+            <button id="stopSttBtn" class="btn btn-secondary" disabled>Stop</button>
+          </div>
+
+          <p id="sttStatus" class="status">Idle</p>
+
+          <label>Live partial transcript</label>
+          <div id="partialTranscript" class="transcript partial"></div>
+
+          <label>Committed transcript</label>
+          <div id="finalTranscript" class="transcript final"></div>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
